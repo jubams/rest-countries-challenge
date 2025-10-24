@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "postcss-import": {},
+    "postcss-custom-properties": {
+      "importFrom": [
+        "./src/styles/variables.css"
+      ]
+    },
+    "autoprefixer": {}
+  }
+}

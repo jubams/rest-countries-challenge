@@ -1,0 +1,21 @@
+<div
+  class="w-64 h-full rounded-md shadow-lg overflow-hidden bg-light-element dark:bg-dark-element cursor-pointer flex flex-col"
+    [routerLink]="['/country', country.name]"
+>
+  <img [src]="country.flags?.svg" [alt]="country.name + ' flag'" class="w-full h-48 object-cover" />
+  <div class="p-6 bg-light-element dark:bg-dark-element rounded-b-md flex-grow">
+    <h2 class="font-bold text-lg mb-4 text-light-text dark:text-light-element">
+      {{ country.name }}
+    </h2>
+    <p class="text-sm mb-2 text-light-input ">
+      <span class="font-semibold text-light-text dark:text-light-element">Population:</span>
+      {{ country.population | number }}
+    </p>
+    <p class="text-sm mb-2 text-light-input ">
+      <span class="font-semibold text-light-text dark:text-light-element">Region:</span> {{ country.region }}
+    </p>
+    <p class="text-sm mb-2 text-light-input ">
+      <span class="font-semibold text-light-text dark:text-light-element">Capital:</span> {{ country.capital }}
+    </p>
+  </div>
+</div>

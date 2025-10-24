@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  /* Dark Mode Colors */
+  --color-dark-element: hsl(209, 23%, 22%);
+  --color-dark-bg: hsl(207, 26%, 17%);
+
+  /* Light Mode Colors */
+  --color-light-text: hsl(200, 15%, 8%);
+  --color-light-input: hsl(0, 0%, 50%);
+  --color-light-bg: hsla(0, 0%, 94%, 1.00);
+  --color-light-element: hsl(0, 100%, 100%);
+
+  /* Font Family */
+  --font-family-sans: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+
+  /* Font Sizes */
+  --font-size-homepage: 14px;
+  --font-size-detail: 16px;
+}
+
+@variant dark (&:is(.dark *));

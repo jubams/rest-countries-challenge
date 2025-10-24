@@ -1,0 +1,93 @@
+<div class="min-h-screen bg-light-bg dark:bg-dark-bg px-16 p-6">
+  <button
+    routerLink="/"
+    class="mb-8 px-8 py-2 bg-light-element dark:bg-dark-element text-light-text dark:text-light-element rounded shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+  >
+    ← Back
+  </button>
+
+  @if (countryDetails) {
+  <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-12 md:gap-24">
+    <div class="flex-shrink-0">
+      <img
+        [src]="countryDetails.flags?.svg"
+        [alt]="countryDetails.name + ' flag'"
+        class="w-full md:w-[560px] h-auto rounded-md shadow-lg"
+      />
+    </div>
+
+    <div class="flex flex-col gap-8">
+      <h1 class="text-4xl font-bold text-light-text dark:text-light-element mb-4">
+        {{ countryDetails.name }}
+      </h1>
+
+      <div class="flex flex-col md:flex-row gap-8 md:gap-16">
+        <div class="flex flex-col gap-2">
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Native Name: </span>
+            <span class="text-light-input">{{ countryDetails.nativeName }}</span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Population: </span>
+            <span class="text-light-input">{{ countryDetails.population | number }}</span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Region: </span>
+            <span class="text-light-input">{{ countryDetails.region }}</span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Sub Region: </span>
+            <span class="text-light-input">{{ countryDetails.subregion }}</span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Capital: </span>
+            <span class="text-light-input">{{ countryDetails.capital }}</span>
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Top Level Domain: </span>
+            <span class="text-light-input">{{ countryDetails.topLevelDomain.join(', ') }}</span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Currencies:</span>
+            <span
+              *ngFor="let currency of countryDetails.currencies; let isLast = last"
+              class="text-light-input"
+            >
+              {{ currency.name }}<span *ngIf="!isLast">, </span>
+            </span>
+          </p>
+          <p class="text-light-text dark:text-light-element">
+            <span class="font-semibold">Languages:</span>
+            <span
+              *ngFor="let language of countryDetails.languages; let isLast = last"
+              class="text-light-input"
+            >
+              {{ language.name }}<span *ngIf="!isLast">, </span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      @if (countryDetails.borders && countryDetails.borders.length > 0) {
+      <div class="flex items-start gap-4 mt-8">
+        <span class="font-semibold text-light-text dark:text-light-element whitespace-nowrap pt-2">
+          Border Countries:
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button
+            *ngFor="let border of borders"
+            [routerLink]="[`/country`, border]"
+            class="px-6 py-1 bg-light-element dark:bg-dark-element text-light-text dark:text-light-element rounded shadow-md hover:shadow-lg transition-shadow text-sm cursor-pointer"
+          >
+            {{ border }}
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>

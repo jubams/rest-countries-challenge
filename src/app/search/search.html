@@ -1,0 +1,32 @@
+<div class="flex flex-col items-start mb-8 md:flex-row md:items-center md:justify-between gap-6">
+  <div class="relative">
+    <i
+      class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-light-input"
+    ></i>
+    <input
+      type="text"
+      name="search"
+      id="search"
+      placeholder="Search for a country..."
+      class="bg-light-element placeholder-light-text text-light-text dark:bg-dark-element dark:placeholder-light-element dark:text-light-element pl-10 pr-8 py-3 rounded-md md:w-96 w-64 text-homepage focus:outline-none placeholder:text-light-input"
+      [(ngModel)]="filter.search"
+      (ngModelChange)="onSearchTermChange()"
+    />
+  </div>
+
+  <select
+    name="filter"
+    id="filter"
+    aria-label="Filter by Region"
+    class="px-3 pr-6 py-3 rounded-md text-homepage focus:outline-none cursor-pointer bg-light-element text-light-text dark:bg-dark-element dark:text-light-element"
+    [(ngModel)]="filter.region"
+    (ngModelChange)="onSearchTermChange()"
+  >
+    <option value="">Filter by Region</option>
+    <option value="africa">Africa</option>
+    <option value="americas">Americas</option>
+    <option value="asia">Asia</option>
+    <option value="europe">Europe</option>
+    <option value="oceania">Oceania</option>
+  </select>
+</div>

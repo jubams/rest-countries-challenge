@@ -1,0 +1,7 @@
+<div class="bg-light-bg dark:bg-dark-bg min-h-screen pt-8 pb-16">
+  
+  <div class="px-8">
+    <app-search (searchTermChange)="onSearchChange($event)" />
+  </div>
+  <app-countries-list [countries]="fetchedCountries" />
+</div>

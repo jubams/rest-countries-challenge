@@ -1,0 +1,30 @@
+<header
+  class="flex flex-row justify-between items-center py-4 px-8 bg-light-element text-light-text dark:bg-dark-element dark:text-light-element"
+>
+  <h1 class="font-bold text-md md:text-xl cursor-pointer" routerLink="home">Where is the world?</h1>
+
+  <button
+    class="font-semibold flex items-center gap-3 py-2 px-4 rounded-md cursor-pointer hover:bg-light-bg dark:hover:bg-dark-bg"
+    (click)="toggleDarkMode()"
+  >
+    <img
+      src="/icons/sun.svg"
+      alt="Light mode"
+      class="icon icon-sun"
+      width="20"
+      height="20"
+      title="Light mode"
+      *ngIf="!themeService.isDarkModeEnabled()"
+    />
+    <img
+      src="/icons/moon.svg"
+      alt="Dark mode"
+      class="icon icon-moon text-white"
+      width="20"
+      height="20"
+      title="Dark mode"
+      *ngIf="themeService.isDarkModeEnabled()"
+    />
+    <span class="hidden sm:inline">{{ themeService.isDarkModeEnabled() ? 'Dark Mode' : 'Light Mode' }}</span>
+  </button>
+</header>
